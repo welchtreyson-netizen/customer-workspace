@@ -1,5 +1,9 @@
 # Customer Workspace · Papertrail
 
+[Try the interactive demo](https://treysonwelch.com/demos/customer-workspace/) · [All demos](https://treysonwelch.com/demos/)
+
+> Independent portfolio project with synthetic data. Workspaces and identities are simulated. No payment, email or shipment takes place. Hosted changes stay in memory and reset on reload.
+
 A print buyer needs to know exactly which artwork will ship. Papertrail keeps design versions, approvals and orders connected, so editing a caption cannot change an earlier order.
 
 ![A customer design library with original illustrated proofs, pins and approval states](docs/overview.png)
@@ -60,3 +64,14 @@ The [server](server/domain.js) checks the active workspace and current version b
 This demo supports a library of fixed designs and editable captions. Historical versions freeze the text, while drawing code is shared across versions. A commercial workflow should retain immutable rendered artifacts and renderer versions. All artwork, names, orders and quantities are fictional. No payment, shipping label or email is created.
 
 The account picker intentionally lets one operator explore both workspaces. The selected workspace comes from the browser. Real customer access would require authenticated identities, server-side authorization and a separate staff role. A production order flow would also need idempotency keys for retries and delivery events from a trusted provider.
+
+## Build the hosted demo
+
+After installing dependencies and Playwright Chromium, run these commands from the project root.
+
+```sh
+npm run build:demo
+npm run test:demo
+```
+
+Serve the contents of `dist/` from a static HTTP server. The browser runs the application's domain logic against a temporary SQLite database via sql.js. Serve `.wasm` files as `application/wasm`. The browser test exercises the build under a nested URL and checks for unexpected network requests. Use fictional examples only. Files you download remain on your device after a reset.
